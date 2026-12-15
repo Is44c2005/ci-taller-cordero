@@ -1,0 +1,24 @@
+name: CI Spring Boot - Cordero
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Traer el código del repositorio
+        uses: actions/checkout@v3
+
+      - name: Instalar Java 17 (Temurin)
+        uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Compilar y ejecutar pruebas unitarias y de integración
+        run: mvn clean verify
+
+      - name: Construir imagen Docker
+        run: docker build -t myapp:latest .
